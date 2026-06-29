@@ -1,11 +1,15 @@
-import streamlit as st
+import os
+
 import pandas as pd
+import streamlit as st
+from joblib import dump, load
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 DATA_URL = "https://raw.githubusercontent.com/fivethirtyeight/data/master/alcohol-consumption/drinks.csv"
+MODEL_PATH = "beer_alcohol_regression.joblib"
 WELCOME_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Three_Beers_Taproom.jpg/640px-Three_Beers_Taproom.jpg"
 
 st.set_page_config(page_title="Beer Alcohol Predictor", page_icon="🍺", layout="centered")
@@ -27,9 +31,15 @@ def train_model():
     df, features, target = load_data()
     X = df[features]
     y = df[target]
-    pipeline = make_pipeline(StandardScaler(), LinearRegression())
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-    pipeline.fit(X_train, y_train)
+
+    if os.path.exists(MODEL_PATH):
+        pipeline = load(MODEL_PATH)
+    else:
+        pipeline = make_pipeline(StandardScaler(), LinearRegression())
+        pipeline.fit(X_train, y_train)
+        dump(pipeline, MODEL_PATH)
+
     preds = pipeline.predict(X_test)
     return pipeline, X_train, X_test, y_train, y_test, preds
 

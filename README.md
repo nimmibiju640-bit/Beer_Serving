@@ -13,10 +13,13 @@ python -m pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-## Deployment
+## Deployment to Streamlit Cloud
 1. Push this repository to GitHub.
-2. Create a new Streamlit Cloud app and link it to the GitHub repository.
-3. Use `streamlit_app.py` as the app entrypoint.
+2. Open Streamlit Community Cloud and create a new app.
+3. Link the GitHub repository and select `streamlit_app.py` as the main file.
+4. Leave the Python version on the default setting or use the provided `runtime.txt` configuration.
+
+The app is already configured to use the included model artifact for faster startup.
 
 ## Notes
 - The app loads dataset from a public URL at runtime.
