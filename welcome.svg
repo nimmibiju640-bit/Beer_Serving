@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+  <rect width="100%" height="100%" fill="#fff8e1"/>
+  <rect x="40" y="60" width="820" height="240" rx="24" fill="#f5b700"/>
+  <circle cx="240" cy="180" r="80" fill="#ffffff" opacity="0.95"/>
+  <path d="M208 150c0-30 24-54 54-54s54 24 54 54c0 18-10 34-24 43l-10 7v18h-40v-18l-10-7c-14-9-24-25-24-43z" fill="#8d4e00"/>
+  <rect x="300" y="120" width="330" height="90" rx="16" fill="#ffffff" opacity="0.95"/>
+  <text x="330" y="158" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#7a3e00">Beer Servings Predictor</text>
+  <text x="330" y="192" font-family="Arial, sans-serif" font-size="20" fill="#4f2b00">Train, predict, and explore alcohol consumption data</text>
+</svg>
